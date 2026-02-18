@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bwindi Coffee QR - Direct Access</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #1a1a1a; /* Dark background to see the transparency */
+            color: white;
+        }
+        .card {
+            background: #2d2d2d;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        #qrcode {
+            background: white; /* White padding makes it easier to scan */
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            margin: 20px 0;
+        }
+        .btn {
+            background: #d4a373;
+            color: #1a1a1a;
+            border: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover { background: #e9c46a; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Bwindi Arabic Coffee</h2>
+        <p>Verification QR (Transparent PNG)</p>
+        
+        <div id="qrcode"></div>
+        
+        <br>
+        <button class="btn" onclick="downloadTransparentQR()">Download PNG</button>
+    </div>
+
+    <script>
+        // 1. YOUR ORIGINAL LINK: https://drive.google.com/file/d/YOUR_ID/view
+        // 2. EXTRACT THE ID AND PASTE IT BELOW:
+        const fileID = "YOUR_FILE_ID_HERE"; 
+        const directLink = `https://drive.google.com/file/d/1Xf9YWbyWREzvGmb31lUB_Q28lQfK8OMh/view?usp=sharing`;
+
+        const qrcode = new QRCode(document.getElementById("qrcode"), {
+            text: directLink,
+            width: 256,
+            height: 256,
+            colorDark : "#000000",
+            colorLight : "rgba(255,255,255,0)", // Transparent background
+            correctLevel : QRCode.CorrectLevel.H
+        });
+
+        function downloadTransparentQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            const link = document.createElement('a');
+            link.download = 'Bwindi_Coffee_QR.png';
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }
+    </script>
+</body>
+</html>
